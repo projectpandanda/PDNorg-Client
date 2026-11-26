@@ -10,7 +10,7 @@ DefaultDirName={autopf}\Pandanda.org
 DefaultGroupName=Pandanda.org
 UninstallDisplayIcon={app}\Pandanda.org.exe
 OutputDir=out\release
-OutputBaseFilename=Pandanda.org-Client-{#AppVer}
+OutputBaseFilename=Pandanda.org-Client-Setup-{#AppVer}
 SetupIconFile=assets\icon.ico
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -35,4 +35,5 @@ Filename: "{app}\Pandanda.org.exe"; Description: "Open Pandanda.org Client"; Fla
 Filename: "{app}\Pandanda.org.exe"; Flags: nowait; Check: WizardSilent
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{localappdata}\Pandanda"
+Type: filesandordirs; Name: "{localappdata}\Pandanda.org"
+Type: filesandordirs; Name: "{userappdata}\Pandanda.org"

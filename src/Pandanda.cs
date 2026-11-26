@@ -84,7 +84,7 @@ class MainForm : Form
 
     public MainForm()
     {
-        string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Pandanda");
+        string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Pandanda.org");
         string ini = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Pandanda.ini");
         if (!File.Exists(ini)) ini = Path.Combine(data, "Pandanda.ini");
         gameUrl = SafeGameUrl(ReadSetting(ini, "url", DefaultUrl));
@@ -299,7 +299,7 @@ class MainForm : Form
 
     static string ExtractFlash()
     {
-        string target = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Pandanda", "PandandaFlash.ocx");
+        string target = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Pandanda.org", "PandandaFlash.ocx");
         using (Stream res = typeof(MainForm).Assembly.GetManifestResourceStream("flash.ocx"))
         {
             if (res == null) throw new FileNotFoundException("The Flash control is missing from this build.");

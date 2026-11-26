@@ -16,7 +16,7 @@ if !OCXCOUNT! gtr 1 (
   goto end
 )
 if not exist out\release mkdir out\release
-del /q out\release\Pandanda.org-Client-*.exe out\release\version.txt 2>nul
+del /q out\release\Pandanda.org-Client-Setup-*.exe out\release\version.txt 2>nul
 
 set CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe
 "%CSC%" /nologo /target:winexe /platform:x64 /optimize+ /win32icon:assets\icon.ico "/resource:!OCX!,flash.ocx" /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:out\Pandanda.org.exe src\Pandanda.cs
@@ -43,11 +43,11 @@ if errorlevel 1 (
 set ver=
 for /f "tokens=3" %%v in ('findstr /b /c:"#define AppVer" installer.iss') do set ver=%%~v
 set hash=
-for /f "skip=1 delims=" %%h in ('certutil -hashfile out\release\Pandanda.org-Client-!ver!.exe SHA256') do if not defined hash set hash=%%h
+for /f "skip=1 delims=" %%h in ('certutil -hashfile out\release\Pandanda.org-Client-Setup-!ver!.exe SHA256') do if not defined hash set hash=%%h
 set hash=!hash: =!
 > out\release\version.txt (
   echo version=!ver!
-  echo url=https://github.com/projectpandanda/PDNorg-Client/releases/download/v!ver!/Pandanda.org-Client-!ver!.exe
+  echo url=https://github.com/projectpandanda/PDNorg-Client/releases/download/v!ver!/Pandanda.org-Client-Setup-!ver!.exe
   echo sha256=!hash!
   echo min=
 )
