@@ -1,0 +1,4 @@
+out/
+lib/*.ocx
+*.pfx
+*.p12
